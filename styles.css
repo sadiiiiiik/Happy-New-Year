@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+/* background image (uploaded) with slight dark overlay */
+body{background-image: linear-gradient(hsla(221, 66%, 31%, 0.55), hsla(229, 92%, 24%, 0.2)), url('pexels-minan1398-813269.jpg'); background-size: cover; background-position: center; background-attachment: fixed; color:#fff; overflow:hidden}
+.center{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+#headline{ color: lch(62.49% 56.18 26.19);         font-size:clamp(5rem,6vw,4rem);margin:0 0 0.5rem}
+#countdown{font-size:1.7rem;background:#0391f091;padding:0.5rem 1rem;border-radius:8px}
+#startFireworks{margin-top:2rem;padding:0.8rem 1rem;border-radius:8px;border:none;background:#800d22;color:#fff;font-weight:600;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+#startFireworks:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(201,15,49,0.18)}
+#startFireworks:active{transform:translateY(-1px)}
+/* headline subtle pulse */
+#headline{transition:transform 5s ease}
+#headline.pulse{animation:headlinePulse 3.4s ease-in-out infinite}
+@keyframes headlinePulse{0%{transform:scale(1)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+/* digit pop */
+.digit{display:inline-block;min-width:1.2ch;text-align:center;transition:transform .28s cubic-bezier(.2,.8,.2,1),color .18s}
+.digit.pop{transform:scale(1.35) translateY(-6px);color:#ffd6dd}
+canvas#fireworks{position:fixed;inset:0;z-index:1;pointer-events:none}
+/* entry transition */
+.enter{opacity:0;transform:translateY(12px)}
+.enter.play{animation:enterAnim 560ms cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes enterAnim{to{opacity:1;transform:none}}
+.controls{display:flex;gap:0.6rem;align-items:center;justify-content:center;margin-top:1rem}
+.controls button{padding:0.5rem 0.8rem;border-radius:8px;border:none;background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;transition:transform .16s ease,background .18s}
+.controls button:hover{transform:translateY(-3px)}
+.controls button:active{transform:translateY(-1px)}
+@media (max-width:480px){#countdown{font-size:1rem}#headline{font-size:2rem}}
+
+/* (gradientShift removed; background image in use) */
